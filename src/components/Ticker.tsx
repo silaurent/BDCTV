@@ -11,13 +11,13 @@ export default function Ticker({ items }: TickerProps) {
   ));
 
   return (
-    <div className="ticker-shell relative z-20 -rotate-[0.4deg] scale-x-[1.01] overflow-hidden border-y-2 border-ink bg-amber py-2 shadow-[0_10px_40px_rgba(0,0,0,0.45)]">
+    <div className="ticker-shell relative z-20 overflow-hidden border-y border-line2 bg-moss shadow-[0_14px_44px_rgba(0,0,0,0.45)]">
       <div className="flex items-center">
-        <div className="relative z-10 -ml-1 flex shrink-0 items-center gap-2 bg-ink px-4 py-1">
+        <div className="relative z-10 -ml-px flex shrink-0 items-center gap-2 bg-pit px-4 py-2">
           <span className="blink-dot h-1.5 w-1.5 rounded-full bg-onair" />
-          <span className="font-display text-sm tracking-[0.22em] text-amber">PLANTÃO BDCTV</span>
+          <span className="font-display text-sm tracking-[0.24em] text-moss">PLANTÃO BDCTV</span>
         </div>
-        <div className="ticker-track pl-4" aria-hidden="false">
+        <div className="ticker-track pl-4">
           <div className="flex items-center">{row}</div>
           <div className="flex items-center" aria-hidden="true">{row}</div>
         </div>

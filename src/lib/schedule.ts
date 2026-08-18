@@ -1,3 +1,7 @@
+export const STREAM_URL = "https://video01.brascast.com/bdctv/bdctv/playlist.m3u8";
+export const CHANNEL_NAME = "BDCTV";
+export const CHANNEL_TAG = "WEBTV • CANAL 04.1";
+
 export type Cat =
   | "jornalismo"
   | "cinema"

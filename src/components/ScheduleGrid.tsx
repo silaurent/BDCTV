@@ -40,25 +40,25 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
       {/* cabeçalho da seção */}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <Reveal>
-          <p className="flex items-center gap-3 font-mono text-[11px] font-bold tracking-[0.3em] text-amber">
+          <p className="flex items-center gap-3 font-mono text-[11px] font-bold tracking-[0.3em] text-moss">
             <IconCalendar className="h-4 w-4" />
             GRADE DE PROGRAMAÇÃO
           </p>
           <h2 className="mt-2 font-display text-6xl leading-[0.9] tracking-[0.01em] text-fog sm:text-7xl">
-            A SEMANA <span className="text-onair">NA BDC</span>
+            A SEMANA <span className="text-moss">NA BDC</span>
           </h2>
         </Reveal>
         <Reveal delay={150} className="pb-2 text-right">
           <p className="flex items-center justify-end gap-2 font-mono text-xs tracking-[0.18em] text-mist">
-            <IconClock className="h-4 w-4 text-amber" />
-            FUSO DE BRASÍLIA • ATUALIZADA EM TEMPO REAL
+            <IconClock className="h-4 w-4 text-moss" />
+            FUSO DE BRASÍLIA • TEMPO REAL
           </p>
           <p className="mt-1 font-mono text-[10px] tracking-[0.18em] text-dim">24 HORAS • 7 DIAS • SEM INTERVALO</p>
         </Reveal>
       </div>
 
       {/* abas de dias */}
-      <Reveal delay={100} className="no-scrollbar mt-8 flex gap-1.5 overflow-x-auto border border-line bg-panel p-1.5 rounded-[6px]">
+      <Reveal delay={100} className="no-scrollbar mt-8 flex gap-1.5 overflow-x-auto rounded-[8px] border border-line bg-panel p-1.5">
         {TAB_ORDER.map((jsDay) => {
           const date = dates[jsDay === 0 ? 6 : jsDay - 1];
           const active = selected === jsDay;
@@ -67,8 +67,8 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
             <button
               key={jsDay}
               onClick={() => { setSelected(jsDay); setFilter("all"); }}
-              className={`relative flex min-w-[86px] flex-1 flex-col items-center gap-0.5 px-3 py-2.5 transition-all duration-300 rounded-[4px] ${
-                active ? "bg-amber text-ink shadow-lg" : "text-mist hover:bg-panel2 hover:text-fog"
+              className={`relative flex min-w-[86px] flex-1 flex-col items-center gap-0.5 rounded-[5px] px-3 py-2.5 transition-all duration-300 ${
+                active ? "bg-moss text-ink shadow-lg" : "text-mist hover:bg-panel2 hover:text-fog"
               }`}
             >
               <span className={`font-display text-xl leading-none tracking-[0.1em] ${active ? "text-ink" : ""}`}>
@@ -110,7 +110,7 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
               className="shrink-0 border px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.18em] transition-all duration-200"
               style={
                 active
-                  ? { backgroundColor: meta.color, borderColor: meta.color, color: "#0b0e15" }
+                  ? { backgroundColor: meta.color, borderColor: meta.color, color: "#0c130e" }
                   : { color: meta.color, borderColor: `${meta.color}44` }
               }
             >
@@ -126,7 +126,9 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
           {DAY_FULL[selected].toUpperCase()}
           {isToday && <span className="ml-2 text-onair">— HOJE</span>}
         </p>
-        <p className="font-mono text-[10px] tracking-[0.2em] text-dim">{rows.length} PROGRAMA{rows.length !== 1 ? "S" : ""}</p>
+        <p className="font-mono text-[10px] tracking-[0.2em] text-dim">
+          {rows.length} PROGRAMA{rows.length !== 1 ? "S" : ""}
+        </p>
       </div>
 
       {/* linhas */}
@@ -138,14 +140,11 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
             <Reveal as="li" key={p.id} delay={Math.min(i * 45, 400)}>
               <div
                 className={`group relative grid grid-cols-[64px_1fr] items-center gap-x-4 border-b border-line/70 px-3 py-3.5 transition-all duration-300 sm:grid-cols-[84px_1fr_auto] sm:px-4 ${
-                  isNow
-                    ? "bg-onair/[0.07] hover:bg-onair/[0.1]"
-                    : "hover:bg-panel2 hover:pl-6"
+                  isNow ? "bg-onair/[0.06] hover:bg-onair/[0.09]" : "hover:bg-panel2 hover:pl-6"
                 }`}
               >
-                {/* filete lateral */}
                 <span
-                  className={`absolute inset-y-0 left-0 w-[3px] transition-all duration-300 ${isNow ? "bg-onair" : "scale-y-0 bg-amber group-hover:scale-y-100"}`}
+                  className={`absolute inset-y-0 left-0 w-[3px] transition-all duration-300 ${isNow ? "bg-onair" : "scale-y-0 bg-moss group-hover:scale-y-100"}`}
                 />
 
                 <div>
@@ -157,7 +156,7 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <h3
                       className={`font-display text-2xl leading-none tracking-[0.03em] transition-colors duration-300 ${
-                        isNow ? "text-fog" : "text-fog/90 group-hover:text-amber"
+                        isNow ? "text-fog" : "text-fog/90 group-hover:text-moss"
                       }`}
                     >
                       {p.title}
@@ -181,10 +180,10 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
                       <div className="h-1 max-w-xs flex-1 overflow-hidden rounded-full bg-line">
                         <div
                           className="h-full rounded-full bg-onair transition-[width] duration-1000 ease-linear"
-                          style={{ width: `${Math.max(2, Math.round(nowInfo.progress * 100))}%`, boxShadow: "0 0 8px rgba(255,59,59,0.8)" }}
+                          style={{ width: `${Math.max(2, Math.round(nowInfo.progress * 100))}%`, boxShadow: "0 0 8px rgba(255,77,77,0.8)" }}
                         />
                       </div>
-                      <span className="font-mono text-[9px] font-bold tracking-[0.14em] text-mist">
+                      <span className="font-mono text-[9px] font-bold tracking-[0.14em] text-mist tabular-nums">
                         {Math.round(nowInfo.progress * 100)}% • ATÉ {p.end === "24:00" ? "00:00" : p.end}
                       </span>
                     </div>
@@ -193,7 +192,7 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
 
                 <div className="hidden sm:block">
                   <span
-                    className="inline-block px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.16em] transition-transform duration-300 group-hover:-translate-x-1"
+                    className="inline-block px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.16em] tabular-nums transition-transform duration-300 group-hover:-translate-x-1"
                     style={{ color: meta.color, backgroundColor: `${meta.color}12`, border: `1px solid ${meta.color}40` }}
                   >
                     {p.start}–{p.end === "24:00" ? "00:00" : p.end}
@@ -206,10 +205,11 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
       </ul>
 
       {rows.length === 0 && (
-        <div className="mt-6 border border-dashed border-line2 bg-panel/50 p-10 text-center">
-          <p className="font-display text-3xl tracking-wide text-mist">SEM PROGRAMAS NESTE DIA</p>
+        <div className="mt-6 rounded-[8px] border border-dashed border-line2 bg-panel/50 p-10 text-center">
+          <p className="font-display text-3xl tracking-wide text-mist">SEM PROGRAMAS NESTE FILTRO</p>
           <p className="mt-1 font-mono text-[11px] tracking-[0.18em] text-dim">
-            NENHUMA ATRAÇÃO DE {filter !== "all" ? CAT_META[filter as Cat].label.toUpperCase() : ""} NA {DAY_FULL[selected].toUpperCase()}
+            NENHUMA ATRAÇÃO DE {filter !== "all" ? CAT_META[filter as Cat].label.toUpperCase() : ""} NA{" "}
+            {DAY_FULL[selected].toUpperCase()}
           </p>
         </div>
       )}
@@ -217,7 +217,7 @@ export default function ScheduleGrid({ nowJsDay, minuteOfDay }: ScheduleGridProp
       {/* legenda */}
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] tracking-[0.16em] text-dim">
         <span className="flex items-center gap-2"><span className="h-2 w-2 bg-onair" /> EM EXIBIÇÃO AGORA</span>
-        <span className="flex items-center gap-2"><span className="h-2 w-2 bg-amber" /> HOJE • FUSO DE BRASÍLIA</span>
+        <span className="flex items-center gap-2"><span className="h-2 w-2 bg-moss" /> HOJE • FUSO DE BRASÍLIA</span>
         <span className="flex items-center gap-2 text-onair/80">● PROGRAMA TRANSMITIDO AO VIVO</span>
       </div>
     </section>
