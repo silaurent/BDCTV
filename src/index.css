@@ -1,1 +1,228 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", "Archivo", sans-serif;
+  --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: #0b0e15;
+  --color-pit: #070910;
+  --color-panel: #121724;
+  --color-panel2: #182032;
+  --color-raise: #1e2840;
+  --color-line: #232c42;
+  --color-line2: #2e3a58;
+  --color-fog: #edf1fa;
+  --color-mist: #93a0bc;
+  --color-dim: #5c6885;
+  --color-onair: #ff3b3b;
+  --color-amber: #ffb443;
+  --color-ok: #3ddc85;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-fog);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-onair);
+  color: var(--color-fog);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line2) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line2);
+  border-radius: 99px;
+}
+
+/* ---------- ambient stage ---------- */
+.stage-bg {
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(255, 59, 59, 0.09), transparent 60%),
+    radial-gradient(900px 700px at -10% 30%, rgba(85, 169, 255, 0.07), transparent 55%),
+    radial-gradient(700px 500px at 60% 110%, rgba(255, 180, 67, 0.05), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, auto, auto, 56px 56px, 56px 56px;
+}
+
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 70;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  animation: grain 1.4s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1.5%); }
+  50% { transform: translate(1.5%, -2%); }
+  75% { transform: translate(-1%, -1%); }
+  100% { transform: translate(2%, 1%); }
+}
+
+/* ---------- broadcast chrome ---------- */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.035) 0px,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.vignette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.55); }
+  50% { opacity: 0.35; box-shadow: 0 0 0 6px rgba(255, 59, 59, 0); }
+}
+.blink-dot {
+  animation: blinkDot 1.3s ease-in-out infinite;
+}
+
+@keyframes eqBar {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.eq span {
+  width: 3px;
+  height: 100%;
+  background: var(--color-onair);
+  transform-origin: bottom;
+  animation: eqBar 0.55s ease-in-out infinite alternate;
+}
+.eq span:nth-child(2) { animation-delay: 0.18s; background: var(--color-amber); }
+.eq span:nth-child(3) { animation-delay: 0.34s; }
+.eq span:nth-child(4) { animation-delay: 0.1s; background: var(--color-amber); }
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 46s linear infinite;
+}
+.ticker-shell:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes flicker {
+  0%, 89%, 92%, 96%, 100% { opacity: 1; }
+  90% { opacity: 0.55; }
+  94% { opacity: 0.75; }
+  97% { opacity: 0.6; }
+}
+.flicker { animation: flicker 5s linear infinite; }
+
+@keyframes drift {
+  from { transform: translateX(-8%); }
+  to { transform: translateX(8%); }
+}
+.drift-slow { animation: drift 14s ease-in-out infinite alternate; }
+
+/* ---------- reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--rd, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- volume slider ---------- */
+input[type="range"].vol {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 88px;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(
+    to right,
+    var(--color-amber) 0%,
+    var(--color-amber) calc(var(--fill, 80) * 1%),
+    rgba(255, 255, 255, 0.18) calc(var(--fill, 80) * 1%),
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-fog);
+  border: 2px solid var(--color-onair);
+  transition: transform 0.15s ease;
+}
+input[type="range"].vol::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+input[type="range"].vol::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-fog);
+  border: 2px solid var(--color-onair);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ticker-track { animation: none; flex-wrap: wrap; width: 100%; }
+  .ticker-track > [aria-hidden="true"] { display: none; }
+  .noise::before { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+}
